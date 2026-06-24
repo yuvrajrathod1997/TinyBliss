@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] – Tiny Bliss</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    @RenderSection("Styles", required: false)
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <span>🚚 Free Shipping on orders above ₹499</span>
+        <div class="topbar-right">
+            <span>📞 +91-9876543210</span>
+            <a href="#">Follow Us</a>
+            <a href="#" class="social-link">f</a>
+            <a href="#" class="social-link">📸</a>
+            <a href="#" class="social-link">▶</a>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a asp-controller="Home" asp-action="Index" class="logo">
+            Tiny<span>Bliss</span>
+        </a>
+        <div class="nav-links">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="About">Our Story</a>
+            <a asp-controller="Home" asp-action="Shop">Shop</a>
+            <a asp-controller="Home" asp-action="Safety">Safety</a>
+            <a asp-controller="Home" asp-action="Contact">Contact</a>
+        </div>
+        <div class="nav-icons">
+            <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /></svg>
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
+            <svg viewBox="0 0 24 24" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" /><line x1="3" y1="6" x2="21" y2="6" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+        </div>
+        <!-- Mobile menu button -->
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    </nav>
+
+    <!-- MOBILE NAV DRAWER -->
+    <div class="mobile-nav" id="mobileNav">
+        <a asp-controller="Home" asp-action="Index" onclick="toggleMenu()">Home</a>
+        <a asp-controller="Home" asp-action="About" onclick="toggleMenu()">Our Story</a>
+        <a asp-controller="Home" asp-action="Shop" onclick="toggleMenu()">Shop</a>
+        <a asp-controller="Home" asp-action="Safety" onclick="toggleMenu()">Safety</a>
+        <a asp-controller="Home" asp-action="Contact" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <!-- PAGE CONTENT -->
+    <main>
+        @RenderBody()
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="color:var(--peach);margin-bottom:14px;">Tiny<span style="color:var(--peach);">Bliss</span></div>
+                <p>Safe, non-toxic makeup for little artists. Play freely. Shine brightly. Wash off in seconds.</p>
+                <div class="footer-stars">★★★★★</div>
+                <small>4.9 / 5 from 2,400+ reviews</small>
+            </div>
+            <div>
+                <h4>Shop</h4>
+                <ul>
+                    <li><a asp-controller="Home" asp-action="Shop">Tint</a></li>
+                    <li><a asp-controller="Home" asp-action="Shop">Blush</a></li>
+                    <li><a asp-controller="Home" asp-action="Shop">Eyeshadow</a></li>
+                    <li><a asp-controller="Home" asp-action="Shop">Gift Sets</a></li>
+                    <li><a asp-controller="Home" asp-action="Shop">Play Kits</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Return Policy</a></li>
+                    <li><a asp-controller="Home" asp-action="Contact">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact With Us</h4>
+                <p>📞 +91-9876543210</p>
+                <p>📧 info@tinybliss.com</p>
+                <p style="margin-top:12px;">Follow Us</p>
+                <div class="social-icons">
+                    <div class="social-icon">f</div>
+                    <div class="social-icon">📸</div>
+                    <div class="social-icon">▶</div>
+                    <div class="social-icon">✈</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© @DateTime.Now.Year Tiny Bliss. All rights reserved.</span>
+            <span>Made with 💕 for little artists everywhere</span>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

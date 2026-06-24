@@ -1,0 +1,220 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-inner">
+        <span>SAFE</span><span class="dot">✦</span>
+        <span>NON-TOXIC</span><span class="dot">✦</span>
+        <span>TINT</span><span class="dot">✦</span>
+        <span>BLUSH</span><span class="dot">✦</span>
+        <span>EYESHADOW</span><span class="dot">✦</span>
+        <span>SAFE</span><span class="dot">✦</span>
+        <span>NON-TOXIC</span><span class="dot">✦</span>
+        <span>TINT</span><span class="dot">✦</span>
+        <span>BLUSH</span><span class="dot">✦</span>
+        <span>EYESHADOW</span><span class="dot">✦</span>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-text">
+        <div class="hero-eyebrow">Meet For Little Artists</div>
+        <h1>Tiny <em>Glam</em><br />Big Imagination</h1>
+        <p class="hero-sub">Safe, non-toxic tint, blush, and eyeshadow made for playful moments and gentle skin.</p>
+        <div class="hero-btns">
+            <a asp-controller="Home" asp-action="Shop" class="btn-primary">Shop Now</a>
+            <a asp-controller="Home" asp-action="About" class="btn-outline">Learn More</a>
+        </div>
+        <div class="hero-badges">
+            <span class="badge">Non-toxic</span>
+            <span class="badge">Gift Ready</span>
+            <span class="badge">Pediatrician OK</span>
+        </div>
+    </div>
+    <div class="hero-img">
+        <div class="hero-img-wrap">
+            🧒🏻
+            <div class="safety-tag">Safety<br />Non-toxic</div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+    <div class="section-label">Product Spotlight</div>
+    <h2>Meet The Play Trio</h2>
+    <p class="sub">Everything they need to create, play and express — safely.</p>
+    <div class="product-grid">
+        @foreach (var product in Model.Products)
+        {
+            <div class="product-card" style="background:@product.BgColor">
+                <div class="off-badge">@product.Discount</div>
+                <div class="product-card-img">@product.Emoji</div>
+                <div class="product-card-body">
+                    <h3>@product.Name</h3>
+                    <p>@product.Description</p>
+                </div>
+            </div>
+        }
+    </div>
+    <a asp-controller="Home" asp-action="Shop" class="btn-collection">Shop the Collection</a>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+    <div class="trust-img">👩‍👧</div>
+    <div class="trust-content">
+        <div class="section-label" style="text-align:left;color:var(--coral);">Baby Parents Trust Us</div>
+        <h2>Because It's Made for Them — Not Borrowed from You</h2>
+        <p>Most makeup isn't created with kids in mind. Ours was. Every product in this range is formulated to be gentle, non-toxic, and easy to wash off — so kids can play freely and parents can feel confident.</p>
+        <div class="trust-btns">
+            <button class="trust-btn">Dermatologist Approved</button>
+            <button class="trust-btn">Non-allergenic</button>
+            <button class="trust-btn">Wash-off Formula</button>
+        </div>
+    </div>
+</section>
+
+<!-- SAFE PLAY -->
+<section class="safe-play">
+    <div class="section-label">Safety First</div>
+    <h2>Safe Enough For Everyday Play</h2>
+    <p class="sub">Every ingredient chosen with little skin in mind.</p>
+    <div class="safe-grid">
+        @foreach (var feature in Model.SafetyFeatures)
+        {
+            <div class="safe-card">
+                <div class="safe-icon">@feature.Icon</div>
+                <h4>@feature.Title</h4>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="howto">
+    <div class="section-label" style="color:rgba(255,255,255,.7);">Easy to Use</div>
+    <h2>Play. Blend. Shine.</h2>
+    <div class="howto-grid">
+        @foreach (var step in Model.HowToSteps)
+        {
+            <div class="howto-card">
+                <div class="howto-num">@step.Number</div>
+                <h4>@step.Title</h4>
+                <p>@step.Description</p>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- GIFT -->
+<section class="gift">
+    <div class="gift-text">
+        <div class="section-label" style="text-align:left;">Perfect Gift</div>
+        <h2>The <em>Cutest</em> Little Gift</h2>
+        <div class="price-tag">₹ 449 &nbsp;·&nbsp; ₹ 599</div>
+        <p>Perfect for birthdays, playdates, and tiny celebrations — a gift that's safe and loved instantly.</p>
+        <a asp-controller="Home" asp-action="Shop" class="btn-primary">Shop Gift Sets</a>
+    </div>
+    <div class="gift-img">🎁</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="test-img">🎨</div>
+    <div class="test-content">
+        <div class="section-label">Testimonials</div>
+        <h2>Loved By Little Artists</h2>
+        <div class="testimonial-slider">
+            @for (int i = 0; i < Model.Testimonials.Count; i++)
+            {
+                var t = Model.Testimonials[i];
+                <div class="testimonial-card @(i == 0 ? "active" : "")" id="test-@i">
+                    <div class="test-stars">@string.Concat(Enumerable.Repeat("★", t.Stars))</div>
+                    <p class="test-quote">@t.Quote</p>
+                    <div class="test-author">
+                        @t.Name
+                        <span>Verified Buyer · @t.Email</span>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="test-nav">
+            @for (int i = 0; i < Model.Testimonials.Count; i++)
+            {
+                <div class="test-dot @(i == 0 ? "active" : "")" onclick="showTestimonial(@i)"></div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+    <div class="faq-text">
+        <div class="section-label" style="text-align:left;">FAQs</div>
+        <h2>You Asked, We Answered</h2>
+        <div class="faq-list">
+            @for (int i = 0; i < Model.FAQs.Count; i++)
+            {
+                var faq = Model.FAQs[i];
+                <div class="faq-item @(i == 0 ? "open" : "")">
+                    <div class="faq-q" onclick="toggleFaq(this)">
+                        @faq.Question
+                        <span class="faq-icon">@(i == 0 ? "−" : "+")</span>
+                    </div>
+                    <div class="faq-a" style="display:@(i == 0 ? "block" : "none")">@faq.Answer</div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="faq-img">👧🏻</div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-footer">
+    <div class="section-label">Shop Now</div>
+    <h2>Let Them Play <em>Their Way</em></h2>
+    <a asp-controller="Home" asp-action="Shop" class="btn-primary" style="font-size:16px;padding:16px 44px;">Shop Now</a>
+</section>
+
+@section Scripts {
+<script>
+    // Testimonial Slider
+    function showTestimonial(index) {
+        document.querySelectorAll('.testimonial-card').forEach((c, i) => {
+            c.classList.toggle('active', i === index);
+        });
+        document.querySelectorAll('.test-dot').forEach((d, i) => {
+            d.classList.toggle('active', i === index);
+        });
+    }
+
+    // Auto-rotate testimonials
+    let current = 0;
+    const total = @Model.Testimonials.Count;
+    setInterval(() => {
+        current = (current + 1) % total;
+        showTestimonial(current);
+    }, 4000);
+
+    // FAQ Accordion
+    function toggleFaq(el) {
+        const item = el.parentElement;
+        const answer = item.querySelector('.faq-a');
+        const icon = el.querySelector('.faq-icon');
+        const isOpen = answer.style.display === 'block';
+
+        document.querySelectorAll('.faq-a').forEach(a => a.style.display = 'none');
+        document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+        if (!isOpen) {
+            answer.style.display = 'block';
+            icon.textContent = '−';
+        }
+    }
+</script>
+}

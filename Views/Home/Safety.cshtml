@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Safety";
+}
+
+<section style="background:linear-gradient(135deg,#F3F7E8,#E8F5E8);padding:70px 60px;text-align:center;">
+    <div class="section-label">Our Promise</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:42px;margin-bottom:14px;">Safety Is Our <em style="color:var(--olive);">First Ingredient</em></h1>
+    <p style="color:#555;font-size:15px;max-width:560px;margin:0 auto;line-height:1.8;">Every product is formulated with children's safety at the center. No shortcuts, no compromises.</p>
+</section>
+
+<section style="padding:70px 80px;max-width:1000px;margin:0 auto;">
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:28px;">
+        @{
+            var items = new[] {
+                new { Icon = "🌿", Title = "100% Non-Toxic", Desc = "All ingredients pass strict safety tests. No harmful chemicals, ever." },
+                new { Icon = "🔬", Title = "Dermatologically Tested", Desc = "Tested by certified dermatologists on sensitive children's skin." },
+                new { Icon = "🧽", Title = "Washes Off Easily", Desc = "Gentle soap and water is all you need. No scrubbing, no staining." },
+                new { Icon = "🚫", Title = "Paraben & Sulphate Free", Desc = "Formulated without any harsh preservatives or stripping agents." },
+                new { Icon = "🌈", Title = "Cruelty Free", Desc = "Never tested on animals. Kind to creatures big and small." },
+                new { Icon = "✅", Title = "Pediatrician Approved", Desc = "Reviewed and approved for use by children under medical supervision." }
+            };
+        }
+        @foreach (var item in items)
+        {
+            <div style="background:#f9f9f9;border-radius:20px;padding:32px;display:flex;gap:20px;align-items:flex-start;">
+                <div style="font-size:36px;flex-shrink:0;">@item.Icon</div>
+                <div>
+                    <h3 style="font-weight:800;font-size:17px;margin-bottom:8px;">@item.Title</h3>
+                    <p style="color:#666;font-size:14px;line-height:1.7;">@item.Desc</p>
+                </div>
+            </div>
+        }
+    </div>
+</section>
